@@ -65,11 +65,11 @@ public class HitscanAttack : RangedAttack
 
                 if (penetratingShot)
                 {
-                    FirePenetratingRay(attackOrigin, direction, enemy);
+                    FirePenetratingRay(attackOrigin, direction);
                 }
                 else
                 {
-                    FireSingleRay(attackOrigin, direction, enemy);
+                    FireSingleRay(attackOrigin, direction);
                 }
             }
         }
@@ -78,7 +78,7 @@ public class HitscanAttack : RangedAttack
         yield return new WaitForSeconds(recoveryTime);
         enemy.SetIsAttacking(false);
     }
-    private void FireSingleRay(Vector3 origin, Vector3 direction, BaseEnemy boss)
+    private void FireSingleRay(Vector3 origin, Vector3 direction)
     {
         // for a single target ray we only want the layer that target is on
         if (Physics.Raycast(origin, direction, out RaycastHit hit, attackRange, targetLayers))
@@ -103,7 +103,7 @@ public class HitscanAttack : RangedAttack
             SpawnBeamEffect(origin, origin + direction * attackRange);
         }
     }
-    private void FirePenetratingRay(Vector3 origin, Vector3 direction, BaseEnemy boss)
+    private void FirePenetratingRay(Vector3 origin, Vector3 direction)
     {
         RaycastHit[] hits = Physics.RaycastAll(origin, direction, attackRange, targetLayers)
             .OrderBy(h => h.distance)
@@ -167,6 +167,37 @@ public class HitscanAttack : RangedAttack
 
     public override void Execute(AttackInstance instance, Damageable target)
     {
-        throw new System.NotImplementedException();
+        if (target != null)
+        {
+            float damage = instance.ScaledDamage + Random.Range(-damageVariance, damageVariance);
+            float corruption = instance.ScaledCorruption + Random.Range(-corruptionVariance, corruptionVariance);
+
+            Vector3 attackOrigin = fireOffset + instance.Owner.transform.position;
+            Vector3 targetPosition = GetPredictedTargetPosition(target.transform, attackOrigin);
+            Vector3 baseDirection = (targetPosition - attackOrigin).normalized;
+
+            // Calculate spread angles for multiple shots
+            float startAngle = -spreadAngle * 0.5f;
+            float angleStep = shotCount > 1 ? spreadAngle / (shotCount - 1) : 0;
+
+            for (int i = 0; i < shotCount; i++)
+            {
+                Vector3 direction = baseDirection;
+                if (spreadAngle > 0)
+                {
+                    float currentAngle = startAngle + (angleStep * i);
+                    direction = Quaternion.Euler(0, currentAngle, 0) * baseDirection;
+                }
+
+                if (penetratingShot)
+                {
+                    FirePenetratingRay(attackOrigin, direction);
+                }
+                else
+                {
+                    FireSingleRay(attackOrigin, direction);
+                }
+            }
+        }
     }
 }

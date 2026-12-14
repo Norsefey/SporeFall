@@ -27,6 +27,12 @@ public class PlayerHP : Damageable
         // Register with the target registry so enemies can find this player
         EnemyTargetRegistry.Instance?.Register(this);
     }
+    public override void MakeAlive()
+    {
+        base.MakeAlive();
+        // Register with the target registry so enemies can find this player
+        EnemyTargetRegistry.Instance?.Register(this);
+    }
     private void OnDisable()
     {
         EnemyTargetRegistry.Instance?.Unregister(this);

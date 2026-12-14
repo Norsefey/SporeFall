@@ -12473,13 +12473,14 @@ GameObject:
   - component: {fileID: 2147405929998413382}
   - component: {fileID: 286684017782926600}
   - component: {fileID: 5003436544527245401}
+  - component: {fileID: 8105982805891819282}
   m_Layer: 0
   m_Name: Robert
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8220316714777963498
 Transform:
   m_ObjectHideFlags: 0
@@ -12513,7 +12514,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1.5
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -12629,17 +12630,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e97a5b2bd230647a4d2fd7703e0ec7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statData: {fileID: 0}
-  attackSlots: []
-  targetRescanRate: 1
+  statData: {fileID: 11400000, guid: f6748ab575d96de43a0a463c1d622a3c, type: 2}
+  attackSlots:
+  - {fileID: 11400000, guid: 659b7e9a2f410f34b87d94c3fb92e433, type: 2}
+  - {fileID: 11400000, guid: c40f17c21b72a474eab530cca286b43a, type: 2}
+  - {fileID: 11400000, guid: 88bc384ded950274da99eb8c3f95c898, type: 2}
+  - {fileID: 11400000, guid: d38d415b5e3008541b5aa1288494f5ff, type: 2}
+  targetRescanRate: 4
   attackRangeHysteresis: 1.15
   repositionTolerance: 0.4
   repositionChance: 0.6
-  globalAttackDelay: 0
-  health: {fileID: 0}
+  globalAttackDelay: 1.09
+  health: {fileID: 3562609408097097484}
   obstacles:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4096
   _debugMode: 0
   lvDisplay: {fileID: 0}
 --- !u!114 &286684017782926600
@@ -12672,6 +12677,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d406c9b4d23f164b923114fa33b261f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8105982805891819282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8983214131013415505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdd30e817694f0e4293c803099bb8eb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 9058579349394502810}
+  risingAnimationLength: 2
+  spawnInGround: 1
 --- !u!1 &9180609487148457811
 GameObject:
   m_ObjectHideFlags: 0
@@ -12739,7 +12759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 0
-  maxTokens: 4
+  maxTokens: 25
   targetType: 3
   canTakeDamage: 1
   canHoldCorruption: 0
@@ -12789,6 +12809,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Boss_Enemy_BillboardUI Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 5419458385387795638, guid: 98d6f8400bf9b9d46aaaa0885c8e4db7,
+        type: 3}
+      propertyPath: hpManager
+      value: 
+      objectReference: {fileID: 3562609408097097484}
+    - target: {fileID: 5419458385387795638, guid: 98d6f8400bf9b9d46aaaa0885c8e4db7,
+        type: 3}
+      propertyPath: showHPText
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6616710391369427644, guid: 98d6f8400bf9b9d46aaaa0885c8e4db7,
         type: 3}

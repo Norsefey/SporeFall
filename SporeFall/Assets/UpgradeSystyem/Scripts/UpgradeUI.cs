@@ -31,6 +31,11 @@ public class UpgradeUI : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(firstUpgradeButton);
     }
+    public void IncreasePlayerLevel()
+    {
+        activePlayer.playerLvl++;
+        Debug.Log($"Player level increased to {activePlayer.playerLvl}");
+    }
     public void ShowStructureUpgrades()
     {
         HideBannerHolders();

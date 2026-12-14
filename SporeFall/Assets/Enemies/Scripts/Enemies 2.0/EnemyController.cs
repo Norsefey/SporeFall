@@ -150,15 +150,18 @@ public class EnemyController : MonoBehaviour
                 TickSearching();
                 break;
             case EnemyState.Moving:
+                TickSearching();
                 TickMoving();
                 break;
             case EnemyState.Attacking:
                 TickAttacking();
                 break;
             case EnemyState.Repositioning:
+                TickSearching();
                 TickRepositioning();
                 break;
             case EnemyState.WaitingToAttack:
+                TickSearching();
                 TickWaitingToAttack();
                 break;
             case EnemyState.Defending:
@@ -192,6 +195,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
+        if(found == _target) return; // already targeting this one
         SetTarget(found);
         TransitionTo(EnemyState.Moving);
     }
@@ -489,17 +493,10 @@ public class EnemyController : MonoBehaviour
         
         ReleaseCurrentToken();
 
-        if (newTarget.TryAcquireToken(gameObject.GetInstanceID()))
-        {
-            _target = newTarget;
-            UpdateNavDestination(force: true);
-        }
-        else
-        {
-            // Token denied — keep searching
-            _target = null;
-            TransitionTo(EnemyState.Searching);
-        }
+        _target = newTarget;
+        UpdateNavDestination(force: true);
+
+        newTarget.TryAcquireToken(gameObject.GetInstanceID());
     }
     public void ReleaseCurrentToken()
     {

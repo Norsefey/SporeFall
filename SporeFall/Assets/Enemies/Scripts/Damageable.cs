@@ -27,7 +27,7 @@ public class Damageable : MonoBehaviour
     public bool canTakeDamage = true;
     public bool canHoldCorruption = true;
 
-    public void MakeAlive()
+    public virtual void MakeAlive()
     {
         _health = maxHealth;
         IsAlive = true;

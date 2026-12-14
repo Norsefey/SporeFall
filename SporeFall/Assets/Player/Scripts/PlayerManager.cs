@@ -67,6 +67,8 @@ public class PlayerManager : MonoBehaviour
     [HideInInspector] public string playerDevice;
     public Coroutine respawnCoroutine;
 
+    public int playerLvl = 1;
+
     private bool godMode = false;
     private bool p1ControlsSet = false;
     private bool p2ControlsSet = false;
@@ -525,6 +527,7 @@ public class PlayerManager : MonoBehaviour
     public void TogglePCorruption(bool toggle)
     {
         pCorruption.enabled  = toggle;
+        pHealth.canHoldCorruption = toggle;
     }
     #endregion
     public void MovePlayerTo(Vector3 position)

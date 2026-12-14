@@ -5,7 +5,7 @@ using UnityEngine;
 public class CorruptionHandler : MonoBehaviour
 {
     private PlayerManager pMan;
-    [SerializeField] private GameObject corruptedRobot;
+    [SerializeField] private GameObject corruptedRobotPrefab;
     [Header("Corruption Variables")]
     [SerializeField] private float maxCorruption = 100;
     public float MaxCorruption => maxCorruption;
@@ -151,6 +151,7 @@ public class CorruptionHandler : MonoBehaviour
         pMan.pAnime.ToggleIsCorrupted(true);
         pMan.TogglePControl(false);
         pMan.pAnime.ToggleIKAim(false);
+        pMan.pHealth.canHoldCorruption = false;
 
         // player loses life and respawns
        pMan.pHealth.MakeDead();
@@ -170,20 +171,10 @@ public class CorruptionHandler : MonoBehaviour
 
     private void SpawnCorruptedRobot()
     {
-        // Spawn a corrupted Player
-        CorruptedPlayer robert = Instantiate(corruptedRobot, pMan.pController.transform.position, Quaternion.identity).GetComponent<CorruptedPlayer>();
-        // corrupted player will prioritize attacking the player
-        robert.myPlayer = pMan;
-        if(GameManager.Instance.trainHandler != null)
-        {
-            robert.AssignDefaultTargets(GameManager.Instance.trainHandler, pMan.pController.transform);
-            robert.transform.SetParent(GameManager.Instance.trainHandler.dropsHolder, true);
-            GameManager.Instance.waveManager.AddRobert(robert.gameObject);
-        }
-        else
-        {
-            robert.SetTarget(pMan.pController.transform);
-        }
+        pMan.TogglePVisual(false);
+
+        int robotLvl = pMan.playerLvl + Random.Range(-1, 2); // Randomly adjust level by -1, 0, or +1
+        GameManager.Instance.waveManager.SpawnEnemy(corruptedRobotPrefab, robotLvl, pMan.pController.transform.position, true);
     }
     public void ResetCorruptionLevel()
     {

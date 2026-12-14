@@ -15,7 +15,7 @@ public class EnemyTargetRegistry : MonoBehaviour
 
     [Header("Scoring Factors")]
     [Tooltip("Higher = enemies prefer closer targets.")]
-    public float distancePenaltyScale = 0.05f;
+    public float distancePenaltyScale = 0.005f;
     [Tooltip("Bonus score for targets that still have open token slots.")]
     public float tokenAvailableBonus = 2f;
 
@@ -35,6 +35,11 @@ public class EnemyTargetRegistry : MonoBehaviour
 
     public void Register(Damageable damageable)
     {
+        // Ignore nulls and duplicates
+        if(damageable == null || _players.Contains(damageable) || 
+        _structures.Contains(damageable) || _trainWalls.Contains(damageable)) 
+        return;
+
         ListFor(damageable.targetType).Add(damageable);
         damageable.OnDied += Unregister;
     }
@@ -57,8 +62,8 @@ public class EnemyTargetRegistry : MonoBehaviour
         EvaluateList(_structures, entityPosition, detectionRange, entityInstanceID, priority, ref best, ref bestScore);
         EvaluateList(_trainWalls, entityPosition, detectionRange, entityInstanceID, priority, ref best, ref bestScore);
 
-        // show in debug if something was found and what it is
-        //Debug.Log($"{best} {bestScore}");
+        Debug.Log($"Best target found: {best?.name ?? "None"} with score: {bestScore}");
+        Debug.Log($"Players: {_players.Count}, Structures: {_structures.Count}, TrainWalls: {_trainWalls.Count}");
         
         return best;
     }
@@ -81,6 +86,7 @@ public class EnemyTargetRegistry : MonoBehaviour
             if (sqDist > sqRange) continue;
 
             float score = Score(d, sqDist, instanceID, priority);
+            Debug.Log($"Evaluating target: {d.name}, Score: {score}, Distance: {Mathf.Sqrt(sqDist)}, TokensUsed: {d.TokensUsed}/{d.maxTokens}");
             if (score > bestScore) { bestScore = score; best = d; }
         }
     }
@@ -111,11 +117,11 @@ public class EnemyTargetRegistry : MonoBehaviour
     {
         return priority switch
         {
-            TargetPriority.Player => type == TargetType.Player ? 2.5f : 1f,
-            TargetPriority.Structures => type == TargetType.Structure ? 2.5f : 1f,
-            TargetPriority.MostDamaged => type == TargetType.Structure ? 2.5f : 1f,
-            TargetPriority.HighestHP => type == TargetType.Structure ? 2.5f : 1f,
-            TargetPriority.Train => type == TargetType.TrainWall ? 2.5f : .5f,
+            TargetPriority.Player => type == TargetType.Player ? 5f : 1f,
+            TargetPriority.Structures => type == TargetType.Structure ? 5f : 1f,
+            TargetPriority.MostDamaged => type == TargetType.Structure ? 5f : 1f,
+            TargetPriority.HighestHP => type == TargetType.Structure ? 5f : 1f,
+            TargetPriority.Train => type == TargetType.TrainWall ? 2.5f : 1f,
             _ => 1f   // Balanced
         };
     }
